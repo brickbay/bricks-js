@@ -1,0 +1,25 @@
+{
+  "name": "hash-router",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-hash-router",
+  "package": "@brickbay/bricks-js-hash-router",
+  "spec": "1.x",
+  "when_to_use": "Single-page browser apps that need dependency-free hash routing with parameter, wildcard, and query parsing.",
+  "failure_modes": [
+    "non-string hash, path, pattern, or listener throws TypeError",
+    "malformed patterns (bad parameter, duplicate parameter, non-final wildcard) throw SyntaxError",
+    "missing window throws Error; a window missing HashWindow members throws TypeError",
+    "subscriber exceptions propagate out of notification"
+  ]
+}

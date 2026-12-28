@@ -1,0 +1,16 @@
+{
+  "name": "@brickbay/bricks-js-hash-router",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hash router with path patterns, params, wildcards, query parsing, and injectable window.",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "types": "./index.ts",
+  "files": [
+    "index.ts",
+    "README.md",
+    "brick.json"
+  ]
+}
