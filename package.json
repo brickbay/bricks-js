@@ -6,9 +6,11 @@
   "description": "Standalone TypeScript browser bricks: storage, fetch, hash router, validation, event emitter, DOM helpers, and PWA helpers.",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:site": "node scripts/build-site.mjs",
     "test": "node --test",
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm test && npm run build",
+    "check:site": "node --test tests/site.test.ts",
     "changeset": "changeset",
     "version": "changeset version",
     "release": "npm run build && changeset publish"
