@@ -1,16 +1,23 @@
 {
   "name": "@brickbay/bricks-js-fetch",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Fetch wrapper with baseUrl/query composition, JSON bodies, timeouts, and bounded retries.",
   "exports": {
-    ".": "./index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
   },
-  "types": "./index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
-    "index.ts",
+    "dist",
     "README.md",
     "brick.json"
-  ]
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }

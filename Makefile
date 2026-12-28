@@ -1,4 +1,4 @@
-.PHONY: test typecheck check
+.PHONY: test typecheck build check
 
 test:
 	node --test
@@ -6,4 +6,7 @@ test:
 typecheck:
 	tsc --noEmit
 
-check: typecheck test
+build:
+	node scripts/build.mjs
+
+check: typecheck test build

@@ -26,3 +26,5 @@ jobs:
         run: npm run typecheck
       - name: Test bricks
         run: node --test
+      - name: Build publishable output
+        run: npm run build

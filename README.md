@@ -8,7 +8,7 @@
 ![distribution](assets/badge-esm.svg)
 ![node version](assets/badge-node.svg)
 
-Standalone TypeScript browser bricks for plain pages and SPAs: storage, HTTP, hash routing, validation, events, DOM helpers, and PWA support. Every brick is self-contained, dependency-free, typed, and validated against [`bricks-spec`](../bricks-spec) (`brick.json`, README, tests).
+Standalone TypeScript browser bricks for plain pages and SPAs: storage, HTTP, hash routing, validation, events, DOM helpers, PWA support, state stores, form state, focus traps, keyboard shortcuts, reconnecting WebSockets, theme management, and accessible behavior controllers (tabs, accordion, menu, overlay, announcer). Every brick is self-contained, dependency-free, typed, and validated against [`bricks-spec`](../bricks-spec) (`brick.json`, README, tests).
 
 ## Bricks
 
@@ -21,6 +21,17 @@ Standalone TypeScript browser bricks for plain pages and SPAs: storage, HTTP, ha
 | [`event-emitter`](packages/event-emitter/README.md) | `@brickbay/bricks-js-event-emitter` | Typed emit/on/once/off emitter with snapshot-safe dispatch |
 | [`dom`](packages/dom/README.md) | `@brickbay/bricks-js-dom` | Query, event subscription, element creation, text, and class helpers |
 | [`pwa`](packages/pwa/README.md) | `@brickbay/bricks-js-pwa` | Service worker registration, install prompt capture, standalone detection |
+| [`store`](packages/store/README.md) | `@brickbay/bricks-js-store` | Typed observable store: get/set/update, snapshot-safe subscriptions, selectors |
+| [`form-state`](packages/form-state/README.md) | `@brickbay/bricks-js-form-state` | Form state machine: values, touched, errors, dirty, submit orchestration |
+| [`focus-trap`](packages/focus-trap/README.md) | `@brickbay/bricks-js-focus-trap` | Keyboard focus trap with Tab wrapping, Escape handling, focus restore |
+| [`shortcuts`](packages/shortcuts/README.md) | `@brickbay/bricks-js-shortcuts` | Scoped keyboard shortcut registry with edit-safe skipping |
+| [`websocket`](packages/websocket/README.md) | `@brickbay/bricks-js-websocket` | Reconnecting WebSocket client with backoff, jitter, bounded retries |
+| [`theme`](packages/theme/README.md) | `@brickbay/bricks-js-theme` | Light/dark/system theme controller applying `data-bb-theme` with persistence |
+| [`tabs`](packages/tabs/README.md) | `@brickbay/bricks-js-tabs` | Pure tabs controller: selection, disabled skipping, orientation-aware keys, automatic/manual activation |
+| [`accordion`](packages/accordion/README.md) | `@brickbay/bricks-js-accordion` | Pure accordion controller: single/multiple panels, collapsible lock, keyboard navigation |
+| [`menu`](packages/menu/README.md) | `@brickbay/bricks-js-menu` | Pure menu controller: open/active state, keyboard navigation, select/close callbacks |
+| [`overlay`](packages/overlay/README.md) | `@brickbay/bricks-js-overlay` | Pure overlay open state with Escape/backdrop close reasons |
+| [`announcer`](packages/announcer/README.md) | `@brickbay/bricks-js-announcer` | Pure polite/assertive live-region announcer state |
 
 Bricks never import each other or an app. Compositions (for example a router view using fetch, storage, and validation) live in the app.
 
@@ -35,12 +46,29 @@ Bricks never import each other or an app. Compositions (for example a router vie
 | event-emitter | ✓ | | | | |
 | dom | ✓ | | | | |
 | pwa | | ✓ | | | |
+| store | ✓ | | | | |
+| form-state | ✓ | | | | |
+| focus-trap | ✓ | | | | |
+| shortcuts | ✓ | | | | |
+| websocket | | ✓ | | | |
+| theme | ✓ | | ✓ | | |
+| tabs | ✓ | | | | |
+| accordion | ✓ | | | | |
+| menu | ✓ | | | | |
+| overlay | ✓ | | | | |
+| announcer | ✓ | | | | |
 
 All bricks are `kind: "linked"` and `concurrency: "safe"`.
 
 ## Install
 
-Each brick lives in `packages/<name>/` with its own `package.json` (`@brickbay/bricks-js-<name>`, ESM, TypeScript source). Link it as a workspace package or copy the folder into a TypeScript app:
+Each brick lives in `packages/<name>/` with its own `package.json` (`@brickbay/bricks-js-<name>`, ESM). Install a published brick from npm:
+
+```text
+npm install @brickbay/bricks-js-tabs @brickbay/bricks-js-accordion
+```
+
+Published packages ship compiled ESM JavaScript plus `.d.ts` declarations in `dist/`. For local development you can also link a package as a workspace dependency or copy the folder into a TypeScript app (source `index.ts` is included in the repo):
 
 ```text
 app/
@@ -48,6 +76,11 @@ app/
     storage/      index.ts, package.json, README.md, brick.json
     fetch/
     hash-router/
+    tabs/
+    accordion/
+    menu/
+    overlay/
+    announcer/
 ```
 
 ```ts
@@ -55,14 +88,24 @@ import { createStorage } from "@brickbay/bricks-js-storage";
 import { createClient } from "@brickbay/bricks-js-fetch";
 import { createHashRouter } from "@brickbay/bricks-js-hash-router";
 import { required, email, validateFields } from "@brickbay/bricks-js-validation";
+import { createTabs } from "@brickbay/bricks-js-tabs";
+import { createAccordion } from "@brickbay/bricks-js-accordion";
+import { createMenu } from "@brickbay/bricks-js-menu";
+import { createOverlay } from "@brickbay/bricks-js-overlay";
+import { createAnnouncer } from "@brickbay/bricks-js-announcer";
 
 const storage = createStorage({ namespace: "app" });
 const client = createClient({ baseUrl: "/api", timeoutMs: 5000, retries: 2 });
 const router = createHashRouter({ routes: [{ path: "/", name: "home" }, { path: "/users/:id", name: "user" }] });
 const result = validateFields({ email: [required(), email()] }, { email: form.email });
+const tabs = createTabs({ items: ["account", "billing"] });
+const accordion = createAccordion({ items: ["shipping", "returns"] });
+const menu = createMenu({ items: ["edit", "delete"] });
+const overlay = createOverlay({ onOpenChange: (open, reason) => render(open, reason) });
+const announcer = createAnnouncer();
 ```
 
-Bricks accept injectable browser collaborators (`storage`, `fetchImpl`, `window`, `navigator`, `document`) so tests and non-browser hosts can substitute fakes without a DOM environment. Relative imports inside source use explicit `.ts` extensions; app TypeScript configs need `allowImportingTsExtensions`.
+Bricks accept injectable browser collaborators (`storage`, `fetchImpl`, `window`, `navigator`, `document`) so tests and non-browser hosts can substitute fakes without a DOM environment. Repo sources use explicit `.ts` import extensions; app TypeScript configs that consume the sources need `allowImportingTsExtensions`. npm consumers get compiled `.js` + `.d.ts` from `dist/`.
 
 ## Layout
 
@@ -79,6 +122,11 @@ bricks-js/
     event-emitter/
     dom/
     pwa/
+    tabs/                    pure tabs selection and keyboard controller
+    accordion/               pure accordion open-state controller
+    menu/                    pure menu open/active controller
+    overlay/                 pure overlay open-state controller
+    announcer/               pure polite/assertive live-region controller
   registry/index.json        generated catalog for tools
   tests/                     contract tests and shared test helpers
   assets/                    logo and SVG badges
@@ -155,13 +203,24 @@ Also considered: wretch and ofetch (fetch wrappers with plugins), validator.js (
 Requires Node.js 22.18+ (Node 24 in CI). Tests run directly on TypeScript sources via Node type stripping; `npm install` is only needed for typechecking.
 
 ```text
-npm install      # dev tooling: typescript, @types/node
-npm run check    # typecheck (strict) + node --test
+npm install      # dev tooling: typescript, @types/node, @changesets/cli
+npm run check    # typecheck (strict) + node --test + build
 npm test         # node --test
 npm run typecheck
+npm run build    # compile every package to packages/<name>/dist (ESM + d.ts)
 ```
 
 Test suites: per-brick unit tests with fake backends/windows/navigators (no jsdom), plus `tests/contract.test.ts` (required files, `brick.json` fields, package metadata, import rules: bricks import no other brick, app, or node builtin; tests import only node builtins, helpers, or their own module).
+
+## Publishing
+
+Releases use [Changesets](https://github.com/changesets/changesets). Each brick is an independently versioned npm package (`@brickbay/bricks-js-<name>`, public access).
+
+1. Run `npx changeset` and pick the bricks and semver bump; commit the generated `.changeset/*.md` file.
+2. On push to `main`, `.github/workflows/release.yml` runs tests/build and `changesets/action`, which opens or updates a release PR with version bumps and changelogs.
+3. Merging the release PR runs `npm run release` (`build` then `changeset publish`), publishing changed packages to npm with provenance.
+
+Publishing uses npm trusted publishing (OIDC, no long-lived token): configure each `@brickbay/bricks-js-*` package on npmjs.com with the `brickbay/bricks-js` repo and `release.yml` workflow as its trusted publisher (or add an `NPM_TOKEN` secret and set `NODE_AUTH_TOKEN` on the publish step instead). The build compiles each `packages/<name>/index.ts` to `packages/<name>/dist/{index.js,index.d.ts}`; `files` ships `dist`, `README.md`, and `brick.json`.
 
 ## Adding a brick
 
