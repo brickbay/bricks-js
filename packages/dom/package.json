@@ -1,0 +1,16 @@
+{
+  "name": "@brickbay/bricks-js-dom",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Small DOM query, event, creation, and class helpers with injectable document.",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "types": "./index.ts",
+  "files": [
+    "index.ts",
+    "README.md",
+    "brick.json"
+  ]
+}

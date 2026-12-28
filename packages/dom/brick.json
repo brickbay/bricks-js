@@ -1,0 +1,24 @@
+{
+  "name": "dom",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-dom",
+  "package": "@brickbay/bricks-js-dom",
+  "spec": "1.x",
+  "when_to_use": "Browser scripts that need tiny query, event subscription, element creation, text, and class helpers with injectable document/root.",
+  "failure_modes": [
+    "empty or non-string selectors, tags, event types, class names, or invalid listeners throw TypeError",
+    "missing document or root throws Error; invalid attrs or children throw TypeError",
+    "DOM exceptions from invalid selectors or class tokens propagate"
+  ]
+}
