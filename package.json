@@ -2,6 +2,9 @@
   "name": "bricks-js",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
   "type": "module",
   "description": "Standalone TypeScript browser bricks: storage, fetch, hash router, validation, event emitter, DOM helpers, and PWA helpers.",
   "scripts": {
