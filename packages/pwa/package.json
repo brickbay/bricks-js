@@ -1,0 +1,16 @@
+{
+  "name": "@brickbay/bricks-js-pwa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "PWA helpers: service worker registration, install prompt capture, and standalone detection.",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "types": "./index.ts",
+  "files": [
+    "index.ts",
+    "README.md",
+    "brick.json"
+  ]
+}

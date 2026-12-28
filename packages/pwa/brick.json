@@ -1,0 +1,24 @@
+{
+  "name": "pwa",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": false,
+    "network": true,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-pwa",
+  "package": "@brickbay/bricks-js-pwa",
+  "spec": "1.x",
+  "when_to_use": "Installable web apps that need service worker registration, deferred install prompts, and standalone display detection.",
+  "failure_modes": [
+    "invalid service worker URL or registration options reject with TypeError or RangeError",
+    "createInstallPrompt without a usable window throws Error or TypeError",
+    "prompt() resolves to unavailable when no prompt was captured; prompt rejections propagate"
+  ]
+}
