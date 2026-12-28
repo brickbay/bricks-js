@@ -1,0 +1,16 @@
+{
+  "name": "@brickbay/bricks-js-validation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Form validation rules and field validators with typed error messages.",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "types": "./index.ts",
+  "files": [
+    "index.ts",
+    "README.md",
+    "brick.json"
+  ]
+}

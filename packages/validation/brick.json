@@ -1,0 +1,24 @@
+{
+  "name": "validation",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-validation",
+  "package": "@brickbay/bricks-js-validation",
+  "spec": "1.x",
+  "when_to_use": "Browser forms that need reusable validation rules and field-level error messages without a form library.",
+  "failure_modes": [
+    "invalid rule configuration throws TypeError or RangeError at construction",
+    "non-array rules, non-function rules, or rules returning non-string errors throw TypeError",
+    "fields or values that are not plain record objects throw TypeError"
+  ]
+}
