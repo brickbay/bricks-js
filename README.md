@@ -241,9 +241,16 @@ Releases use [Changesets](https://github.com/changesets/changesets). Each brick 
 
 1. Run `npx changeset` and pick the bricks and semver bump; commit the generated `.changeset/*.md` file.
 2. On push to `main`, `.github/workflows/release.yml` runs tests/build and `changesets/action`, which opens or updates a release PR with version bumps and changelogs.
-3. Merging the release PR runs `npm run release` (`build` then `changeset publish`), publishing changed packages to npm with provenance.
+3. Merging the release PR runs `npm run release` (`build` then `changeset publish`), publishing changed packages to GitHub Packages.
 
-Publishing uses npm trusted publishing (OIDC, no long-lived token): configure each `@brickbay/bricks-js-*` package on npmjs.com with the `brickbay/bricks-js` repo and `release.yml` workflow as its trusted publisher (or add an `NPM_TOKEN` secret and set `NODE_AUTH_TOKEN` on the publish step instead). The build compiles each `packages/<name>/index.ts` to `packages/<name>/dist/{index.js,index.d.ts}`; `files` ships `dist`, `README.md`, and `brick.json`.
+While npmjs.com publishing is pending, packages publish to GitHub Packages (`publishConfig.registry: https://npm.pkg.github.com`), authenticated with the workflow's `GITHUB_TOKEN` (`packages: write`). Consumers install with an `.npmrc`:
+
+```text
+@brickbay:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+To switch to npmjs.com later, remove `registry` from each `packages/*/package.json` `publishConfig`, point `release.yml` back at `https://registry.npmjs.org`, restore provenance, and configure trusted publishing. The build compiles each `packages/<name>/index.ts` to `packages/<name>/dist/{index.js,index.d.ts}`; `files` ships `dist`, `README.md`, and `brick.json`.
 
 ## Adding a brick
 

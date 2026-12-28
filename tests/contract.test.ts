@@ -63,7 +63,10 @@ test("every package directory follows the brick contract", () => {
     assert.equal(pkg.name, manifest.module);
     assert.equal(pkg.type, "module");
     assert.equal(pkg.private, undefined, `${brick} must be publishable`);
-    assert.deepEqual(pkg.publishConfig, { access: "public" });
+    assert.deepEqual(pkg.publishConfig, {
+      access: "public",
+      registry: "https://npm.pkg.github.com",
+    });
     assert.deepEqual(pkg.exports, {
       ".": {
         types: "./dist/index.d.ts",
