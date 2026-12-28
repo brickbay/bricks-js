@@ -1,0 +1,25 @@
+{
+  "name": "menu",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-menu",
+  "package": "@brickbay/bricks-js-menu",
+  "spec": "1.x",
+  "when_to_use": "Dropdown and popup menus in plain pages or framework hooks that need open state, active-item tracking with disabled skipping, keyboard handling for arrows/Home/End/Enter/Space/Escape/Tab, selection, and loop control.",
+  "failure_modes": [
+    "missing or non-object options, empty or non-string item ids, non-array disabled, non-boolean loop, and non-function callbacks/listeners throw TypeError",
+    "duplicate item ids, unknown or disabled selected ids, and unknown disabled ids throw RangeError",
+    "setActive and select return false for unknown or disabled ids; select with no active item returns false",
+    "listener, onSelect, and onOpenChange errors propagate after state changes, with remaining callbacks still invoked"
+  ]
+}

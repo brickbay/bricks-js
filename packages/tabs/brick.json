@@ -1,0 +1,25 @@
+{
+  "name": "tabs",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-tabs",
+  "package": "@brickbay/bricks-js-tabs",
+  "spec": "1.x",
+  "when_to_use": "Tabs UI in plain pages or framework hooks that need pure selection state, disabled-item skipping, automatic or manual keyboard activation, orientation-aware arrow keys, Home/End, and loop control.",
+  "failure_modes": [
+    "missing or non-object options, empty or non-string item ids, non-boolean loop, and non-function onChange throw TypeError",
+    "duplicate item ids, unknown disabled ids, unknown or disabled explicit selected ids, and unknown activation or orientation values throw RangeError",
+    "select returns false for unknown or disabled ids instead of throwing",
+    "listener or onChange errors propagate after state changes, with every listener still notified"
+  ]
+}

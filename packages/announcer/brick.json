@@ -1,0 +1,25 @@
+{
+  "name": "announcer",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-announcer",
+  "package": "@brickbay/bricks-js-announcer",
+  "spec": "1.x",
+  "when_to_use": "ARIA live-region announcements in plain pages or framework hooks that need polite and assertive message state, a default politeness, repeated-announcement notifications, and snapshot-safe subscriptions.",
+  "failure_modes": [
+    "non-object options or announce options, non-function listeners, and empty or non-string messages throw TypeError",
+    "unknown politeness strings throw RangeError; non-string politeness values throw TypeError",
+    "clear only notifies subscribers when a non-empty region actually changes, while announce always notifies",
+    "listener errors propagate after the state change, with remaining listeners still notified"
+  ]
+}

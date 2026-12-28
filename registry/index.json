@@ -9,6 +9,66 @@
   ],
   "bricks": [
     {
+      "id": "bricks-js/accordion",
+      "repo": "bricks-js",
+      "path": "packages/accordion",
+      "manifest": "packages/accordion/brick.json",
+      "readme": "packages/accordion/README.md",
+      "name": "accordion",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-accordion",
+      "package": "@brickbay/bricks-js-accordion",
+      "spec": "1.x",
+      "when_to_use": "Accordion and disclosure UIs in plain pages or framework hooks that need single or multiple open panels, optional collapse locking, pure keyboard navigation, and snapshot-safe subscriptions.",
+      "failure_modes": [
+        "missing or non-object options, empty or non-string item ids, non-array open, non-boolean multiple/collapsible, and non-function callbacks throw TypeError",
+        "duplicate item ids or open ids, unknown open ids, and more than one initial open item in single mode throw RangeError",
+        "toggle and setOpen throw RangeError for unknown ids; isOpen returns false for unknown ids",
+        "listener or onChange errors propagate after state changes, with every callback still invoked"
+      ]
+    },
+    {
+      "id": "bricks-js/announcer",
+      "repo": "bricks-js",
+      "path": "packages/announcer",
+      "manifest": "packages/announcer/brick.json",
+      "readme": "packages/announcer/README.md",
+      "name": "announcer",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-announcer",
+      "package": "@brickbay/bricks-js-announcer",
+      "spec": "1.x",
+      "when_to_use": "ARIA live-region announcements in plain pages or framework hooks that need polite and assertive message state, a default politeness, repeated-announcement notifications, and snapshot-safe subscriptions.",
+      "failure_modes": [
+        "non-object options or announce options, non-function listeners, and empty or non-string messages throw TypeError",
+        "unknown politeness strings throw RangeError; non-string politeness values throw TypeError",
+        "clear only notifies subscribers when a non-empty region actually changes, while announce always notifies",
+        "listener errors propagate after the state change, with remaining listeners still notified"
+      ]
+    },
+    {
       "id": "bricks-js/dom",
       "repo": "bricks-js",
       "path": "packages/dom",
@@ -96,6 +156,64 @@
       ]
     },
     {
+      "id": "bricks-js/focus-trap",
+      "repo": "bricks-js",
+      "path": "packages/focus-trap",
+      "manifest": "packages/focus-trap/brick.json",
+      "readme": "packages/focus-trap/README.md",
+      "name": "focus-trap",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-focus-trap",
+      "package": "@brickbay/bricks-js-focus-trap",
+      "spec": "1.x",
+      "when_to_use": "Custom modal dialogs and drawers that need keyboard focus trapping, Tab and Shift+Tab wrapping, Escape handling, and focus restoration.",
+      "failure_modes": [
+        "a container without querySelectorAll or contains throws TypeError",
+        "non-function onEscape throws TypeError",
+        "missing document throws Error from activate"
+      ]
+    },
+    {
+      "id": "bricks-js/form-state",
+      "repo": "bricks-js",
+      "path": "packages/form-state",
+      "manifest": "packages/form-state/brick.json",
+      "readme": "packages/form-state/README.md",
+      "name": "form-state",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-form-state",
+      "package": "@brickbay/bricks-js-form-state",
+      "spec": "1.x",
+      "when_to_use": "Forms that need field state (values, touched, errors, dirty) and submit orchestration, with validator functions supplied by the app.",
+      "failure_modes": [
+        "non-object initial or patch, non-array validators, non-function callbacks throw TypeError",
+        "a validator returning a non-string truthy value throws TypeError",
+        "a rejected onSubmit clears submitting and rethrows"
+      ]
+    },
+    {
       "id": "bricks-js/hash-router",
       "repo": "bricks-js",
       "path": "packages/hash-router",
@@ -126,6 +244,66 @@
       ]
     },
     {
+      "id": "bricks-js/menu",
+      "repo": "bricks-js",
+      "path": "packages/menu",
+      "manifest": "packages/menu/brick.json",
+      "readme": "packages/menu/README.md",
+      "name": "menu",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-menu",
+      "package": "@brickbay/bricks-js-menu",
+      "spec": "1.x",
+      "when_to_use": "Dropdown and popup menus in plain pages or framework hooks that need open state, active-item tracking with disabled skipping, keyboard handling for arrows/Home/End/Enter/Space/Escape/Tab, selection, and loop control.",
+      "failure_modes": [
+        "missing or non-object options, empty or non-string item ids, non-array disabled, non-boolean loop, and non-function callbacks/listeners throw TypeError",
+        "duplicate item ids, unknown or disabled selected ids, and unknown disabled ids throw RangeError",
+        "setActive and select return false for unknown or disabled ids; select with no active item returns false",
+        "listener, onSelect, and onOpenChange errors propagate after state changes, with remaining callbacks still invoked"
+      ]
+    },
+    {
+      "id": "bricks-js/overlay",
+      "repo": "bricks-js",
+      "path": "packages/overlay",
+      "manifest": "packages/overlay/brick.json",
+      "readme": "packages/overlay/README.md",
+      "name": "overlay",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-overlay",
+      "package": "@brickbay/bricks-js-overlay",
+      "spec": "1.x",
+      "when_to_use": "Popovers, dialogs, drawers, and other overlays in plain pages or framework hooks that need pure open-state tracking with Escape and backdrop handling and reason-tagged change callbacks.",
+      "failure_modes": [
+        "non-object options, non-boolean open/modal, non-function onOpenChange/subscribers, and non-string or empty keys throw TypeError",
+        "unknown close reason strings throw RangeError, including when the overlay is already closed",
+        "close, backdropClick, and Escape are no-ops when the overlay is already closed; handleKey returns false",
+        "listener and onOpenChange errors propagate after state changes, with remaining callbacks still invoked"
+      ]
+    },
+    {
       "id": "bricks-js/pwa",
       "repo": "bricks-js",
       "path": "packages/pwa",
@@ -152,6 +330,35 @@
         "invalid service worker URL or registration options reject with TypeError or RangeError",
         "createInstallPrompt without a usable window throws Error or TypeError",
         "prompt() resolves to unavailable when no prompt was captured; prompt rejections propagate"
+      ]
+    },
+    {
+      "id": "bricks-js/shortcuts",
+      "repo": "bricks-js",
+      "path": "packages/shortcuts",
+      "manifest": "packages/shortcuts/brick.json",
+      "readme": "packages/shortcuts/README.md",
+      "name": "shortcuts",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-shortcuts",
+      "package": "@brickbay/bricks-js-shortcuts",
+      "spec": "1.x",
+      "when_to_use": "Web apps and editors that need a small keyboard shortcut manager with scopes, edit-safe skipping, and preventDefault control.",
+      "failure_modes": [
+        "missing target or target without addEventListener throws Error",
+        "empty or malformed combo, non-function handler, or invalid scope throws TypeError",
+        "unknown key or modifier throws RangeError"
       ]
     },
     {
@@ -185,6 +392,95 @@
       ]
     },
     {
+      "id": "bricks-js/store",
+      "repo": "bricks-js",
+      "path": "packages/store",
+      "manifest": "packages/store/brick.json",
+      "readme": "packages/store/README.md",
+      "name": "store",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-store",
+      "package": "@brickbay/bricks-js-store",
+      "spec": "1.x",
+      "when_to_use": "Browser or Node code that needs a small typed observable store with atomic set/update, snapshot-safe subscriptions, and selector subscriptions.",
+      "failure_modes": [
+        "missing options or initial throws TypeError",
+        "non-function listener, updater, selector, or equals throws TypeError",
+        "listener and selector errors propagate from set or update after state changes"
+      ]
+    },
+    {
+      "id": "bricks-js/tabs",
+      "repo": "bricks-js",
+      "path": "packages/tabs",
+      "manifest": "packages/tabs/brick.json",
+      "readme": "packages/tabs/README.md",
+      "name": "tabs",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-tabs",
+      "package": "@brickbay/bricks-js-tabs",
+      "spec": "1.x",
+      "when_to_use": "Tabs UI in plain pages or framework hooks that need pure selection state, disabled-item skipping, automatic or manual keyboard activation, orientation-aware arrow keys, Home/End, and loop control.",
+      "failure_modes": [
+        "missing or non-object options, empty or non-string item ids, non-boolean loop, and non-function onChange throw TypeError",
+        "duplicate item ids, unknown disabled ids, unknown or disabled explicit selected ids, and unknown activation or orientation values throw RangeError",
+        "select returns false for unknown or disabled ids instead of throwing",
+        "listener or onChange errors propagate after state changes, with every listener still notified"
+      ]
+    },
+    {
+      "id": "bricks-js/theme",
+      "repo": "bricks-js",
+      "path": "packages/theme",
+      "manifest": "packages/theme/brick.json",
+      "readme": "packages/theme/README.md",
+      "name": "theme",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": true,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-theme",
+      "package": "@brickbay/bricks-js-theme",
+      "spec": "1.x",
+      "when_to_use": "Web apps that need a light/dark/system theme preference applied to the root element (for example bricks-ui data-bb-theme tokens) with persistence and OS preference tracking.",
+      "failure_modes": [
+        "non-object options, empty storageKey, invalid storage, or non-function matchMedia throws TypeError",
+        "missing root element throws Error",
+        "unknown preference throws RangeError and non-function subscriber throws TypeError",
+        "storage read or write errors are ignored and the theme still applies in memory"
+      ]
+    },
+    {
       "id": "bricks-js/validation",
       "repo": "bricks-js",
       "path": "packages/validation",
@@ -211,6 +507,37 @@
         "invalid rule configuration throws TypeError or RangeError at construction",
         "non-array rules, non-function rules, or rules returning non-string errors throw TypeError",
         "fields or values that are not plain record objects throw TypeError"
+      ]
+    },
+    {
+      "id": "bricks-js/websocket",
+      "repo": "bricks-js",
+      "path": "packages/websocket",
+      "manifest": "packages/websocket/brick.json",
+      "readme": "packages/websocket/README.md",
+      "name": "websocket",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": false,
+        "network": true,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-websocket",
+      "package": "@brickbay/bricks-js-websocket",
+      "spec": "1.x",
+      "when_to_use": "Browser or Node apps that need a resilient WebSocket connection with bounded retries, exponential backoff and jitter, status events, and an injectable socket factory.",
+      "failure_modes": [
+        "missing url or bad option types throw TypeError",
+        "out-of-range backoff or retry numbers throw RangeError",
+        "no WebSocket implementation and no create factory throws Error at creation",
+        "constructor failures and socket errors call onError and follow the retry policy",
+        "send of a non-string throws TypeError; send while closed returns false"
       ]
     }
   ]

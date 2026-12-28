@@ -1,0 +1,25 @@
+{
+  "name": "overlay",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-overlay",
+  "package": "@brickbay/bricks-js-overlay",
+  "spec": "1.x",
+  "when_to_use": "Popovers, dialogs, drawers, and other overlays in plain pages or framework hooks that need pure open-state tracking with Escape and backdrop handling and reason-tagged change callbacks.",
+  "failure_modes": [
+    "non-object options, non-boolean open/modal, non-function onOpenChange/subscribers, and non-string or empty keys throw TypeError",
+    "unknown close reason strings throw RangeError, including when the overlay is already closed",
+    "close, backdropClick, and Escape are no-ops when the overlay is already closed; handleKey returns false",
+    "listener and onOpenChange errors propagate after state changes, with remaining callbacks still invoked"
+  ]
+}

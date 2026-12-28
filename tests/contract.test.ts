@@ -17,7 +17,26 @@ function packageDirs(): string[] {
 
 test("every package directory follows the brick contract", () => {
   const bricks = packageDirs();
-  assert.deepEqual(bricks, ["dom", "event-emitter", "fetch", "hash-router", "pwa", "storage", "validation"]);
+  assert.deepEqual(bricks, [
+    "accordion",
+    "announcer",
+    "dom",
+    "event-emitter",
+    "fetch",
+    "focus-trap",
+    "form-state",
+    "hash-router",
+    "menu",
+    "overlay",
+    "pwa",
+    "shortcuts",
+    "storage",
+    "store",
+    "tabs",
+    "theme",
+    "validation",
+    "websocket",
+  ]);
   for (const brick of bricks) {
     const dir = path.join(PACKAGES_ROOT, brick);
     for (const file of ["brick.json", "README.md", "index.ts", "index.test.ts", "package.json"]) {
@@ -43,8 +62,18 @@ test("every package directory follows the brick contract", () => {
     const pkg = JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8"));
     assert.equal(pkg.name, manifest.module);
     assert.equal(pkg.type, "module");
-    assert.equal(pkg.exports["."], "./index.ts");
-    assert.equal(pkg.types, "./index.ts");
+    assert.equal(pkg.private, undefined, `${brick} must be publishable`);
+    assert.deepEqual(pkg.publishConfig, { access: "public" });
+    assert.deepEqual(pkg.exports, {
+      ".": {
+        types: "./dist/index.d.ts",
+        import: "./dist/index.js",
+        default: "./dist/index.js",
+      },
+    });
+    assert.equal(pkg.main, "./dist/index.js");
+    assert.equal(pkg.types, "./dist/index.d.ts");
+    assert.deepEqual(pkg.files, ["dist", "README.md", "brick.json"]);
   }
 });
 

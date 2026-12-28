@@ -1,0 +1,25 @@
+{
+  "name": "accordion",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-accordion",
+  "package": "@brickbay/bricks-js-accordion",
+  "spec": "1.x",
+  "when_to_use": "Accordion and disclosure UIs in plain pages or framework hooks that need single or multiple open panels, optional collapse locking, pure keyboard navigation, and snapshot-safe subscriptions.",
+  "failure_modes": [
+    "missing or non-object options, empty or non-string item ids, non-array open, non-boolean multiple/collapsible, and non-function callbacks throw TypeError",
+    "duplicate item ids or open ids, unknown open ids, and more than one initial open item in single mode throw RangeError",
+    "toggle and setOpen throw RangeError for unknown ids; isOpen returns false for unknown ids",
+    "listener or onChange errors propagate after state changes, with every callback still invoked"
+  ]
+}
