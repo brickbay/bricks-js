@@ -1,0 +1,23 @@
+{
+  "name": "@brickbay/bricks-js-form-state",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Form state machine with values, touched fields, validation, dirty tracking, and submit orchestration.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "brick.json"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

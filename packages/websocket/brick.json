@@ -1,0 +1,26 @@
+{
+  "name": "websocket",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": false,
+    "network": true,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-websocket",
+  "package": "@brickbay/bricks-js-websocket",
+  "spec": "1.x",
+  "when_to_use": "Browser or Node apps that need a resilient WebSocket connection with bounded retries, exponential backoff and jitter, status events, and an injectable socket factory.",
+  "failure_modes": [
+    "missing url or bad option types throw TypeError",
+    "out-of-range backoff or retry numbers throw RangeError",
+    "no WebSocket implementation and no create factory throws Error at creation",
+    "constructor failures and socket errors call onError and follow the retry policy",
+    "send of a non-string throws TypeError; send while closed returns false"
+  ]
+}

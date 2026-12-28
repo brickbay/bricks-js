@@ -1,0 +1,24 @@
+{
+  "name": "shortcuts",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-shortcuts",
+  "package": "@brickbay/bricks-js-shortcuts",
+  "spec": "1.x",
+  "when_to_use": "Web apps and editors that need a small keyboard shortcut manager with scopes, edit-safe skipping, and preventDefault control.",
+  "failure_modes": [
+    "missing target or target without addEventListener throws Error",
+    "empty or malformed combo, non-function handler, or invalid scope throws TypeError",
+    "unknown key or modifier throws RangeError"
+  ]
+}

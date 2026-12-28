@@ -1,0 +1,24 @@
+{
+  "name": "focus-trap",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-focus-trap",
+  "package": "@brickbay/bricks-js-focus-trap",
+  "spec": "1.x",
+  "when_to_use": "Custom modal dialogs and drawers that need keyboard focus trapping, Tab and Shift+Tab wrapping, Escape handling, and focus restoration.",
+  "failure_modes": [
+    "a container without querySelectorAll or contains throws TypeError",
+    "non-function onEscape throws TypeError",
+    "missing document throws Error from activate"
+  ]
+}

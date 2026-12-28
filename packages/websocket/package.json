@@ -1,0 +1,23 @@
+{
+  "name": "@brickbay/bricks-js-websocket",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Reconnecting WebSocket client with backoff, jitter, injectable factory, and bounded retries.",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "brick.json"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

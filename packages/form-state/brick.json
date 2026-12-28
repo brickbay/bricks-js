@@ -1,0 +1,24 @@
+{
+  "name": "form-state",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-form-state",
+  "package": "@brickbay/bricks-js-form-state",
+  "spec": "1.x",
+  "when_to_use": "Forms that need field state (values, touched, errors, dirty) and submit orchestration, with validator functions supplied by the app.",
+  "failure_modes": [
+    "non-object initial or patch, non-array validators, non-function callbacks throw TypeError",
+    "a validator returning a non-string truthy value throws TypeError",
+    "a rejected onSubmit clears submitting and rethrows"
+  ]
+}

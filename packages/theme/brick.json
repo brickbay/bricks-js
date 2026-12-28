@@ -1,0 +1,25 @@
+{
+  "name": "theme",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": true,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-theme",
+  "package": "@brickbay/bricks-js-theme",
+  "spec": "1.x",
+  "when_to_use": "Web apps that need a light/dark/system theme preference applied to the root element (for example bricks-ui data-bb-theme tokens) with persistence and OS preference tracking.",
+  "failure_modes": [
+    "non-object options, empty storageKey, invalid storage, or non-function matchMedia throws TypeError",
+    "missing root element throws Error",
+    "unknown preference throws RangeError and non-function subscriber throws TypeError",
+    "storage read or write errors are ignored and the theme still applies in memory"
+  ]
+}

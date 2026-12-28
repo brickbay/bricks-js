@@ -1,0 +1,24 @@
+{
+  "name": "store",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": false,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-store",
+  "package": "@brickbay/bricks-js-store",
+  "spec": "1.x",
+  "when_to_use": "Browser or Node code that needs a small typed observable store with atomic set/update, snapshot-safe subscriptions, and selector subscriptions.",
+  "failure_modes": [
+    "missing options or initial throws TypeError",
+    "non-function listener, updater, selector, or equals throws TypeError",
+    "listener and selector errors propagate from set or update after state changes"
+  ]
+}
