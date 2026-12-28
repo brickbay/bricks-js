@@ -212,6 +212,29 @@ npm run build    # compile every package to packages/<name>/dist (ESM + d.ts)
 
 Test suites: per-brick unit tests with fake backends/windows/navigators (no jsdom), plus `tests/contract.test.ts` (required files, `brick.json` fields, package metadata, import rules: bricks import no other brick, app, or node builtin; tests import only node builtins, helpers, or their own module).
 
+## Site
+
+Docs site: <https://brickbay.github.io/bricks-js/> (GitHub Pages, built by `.github/workflows/pages.yml`).
+
+The site is a static shadcn-style docs SPA with a landing page and a hash-routed docs app. It has no runtime/CDN dependencies; the browser playgrounds dynamically import each brick compiled from `packages/<name>/index.ts`.
+
+```bash
+npm run build:site                       # build every brick to ESM and assemble _site/
+node scripts/build-site.mjs --out <dir>  # build into another directory (used by tests)
+npm run check:site                       # node --test tests/site.test.ts (temp build, <3s)
+make site-build                          # same as npm run build:site
+make site-serve PORT=8080                # build, then python3 -m http.server --directory _site
+make site-test                           # node --test tests/site.test.ts
+```
+
+Pages:
+
+- `index.html` — landing: hero, quick install (`npm install @brickbay/bricks-js-tabs ...`), feature chips (18 bricks, zero runtime deps, injectable collaborators, capabilities manifests, 123+ tests), the 18 bricks, and cross-site links to bricks-css, bricks-html, bricks-react, and GitHub.
+- `docs/index.html` — docs SPA shell (top bar with mark, breadcrumb, light/dark toggle, GitHub + API links; searchable left sidebar with 18 bricks grouped by family; mobile nav). Hash routes: `#/bricks/<brick>` (default `#/bricks/event-emitter`), `#/getting-started`, `#/concepts`; unknown routes show a not-found page.
+- Each brick page (`site/assets/demos/<brick>.js`) shows the title/description, install + import snippets, a live playground driving the real compiled brick with injectable fakes, an API reference, the `brick.json` capabilities table and failure modes, and copyable code examples.
+
+Build layout: `scripts/build-site.mjs` compiles all 18 `packages/<brick>/index.ts` files with the TypeScript compiler API (ES2022 ESM, no declarations, no tests) to `_site/assets/build/<brick>/index.js`, copies `site/` to `_site/`, and copies `assets/logo.svg` to `_site/assets/logo.svg`.
+
 ## Publishing
 
 Releases use [Changesets](https://github.com/changesets/changesets). Each brick is an independently versioned npm package (`@brickbay/bricks-js-<name>`, public access).

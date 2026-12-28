@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bricks-js · dependency-free TypeScript behavior bricks</title>
+<meta name="description" content="bricks-js: 18 dependency-free, typed TypeScript behavior bricks — storage, fetch, hash router, validation, event emitter, DOM helpers, store, form state, focus trap, shortcuts, WebSocket, theme, PWA, tabs, accordion, menu, overlay, announcer.">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<script>
+  (function () {
+    try {
+      var theme = localStorage.getItem("bb-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-bb-theme", theme);
+    } catch (error) {}
+  })();
+</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="site-body">
+<a class="site-skip" href="#content">Skip to content</a>
+<header class="site-topbar">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="index.html" aria-label="bricks-js home">
+      <img class="site-brand-mark" src="assets/mark.svg" alt="" width="26" height="26">
+      <span class="site-brand-name">bricks-js</span>
+    </a>
+    <span class="site-brand-divider" aria-hidden="true"></span>
+    <span class="site-breadcrumb"><span class="site-crumb-current">Home</span></span>
+    <div class="site-topbar-actions">
+      <button type="button" id="theme-toggle" class="site-icon-btn" aria-label="Switch theme" title="Switch theme">
+        <svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a class="site-toplink site-toplink-current" href="index.html" aria-current="page">bricks-js</a>
+      <a class="site-toplink" href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+      <a class="site-toplink" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a class="site-toplink" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+      <a class="site-toplink" href="docs/">Docs</a>
+      <a class="site-toplink" href="https://github.com/brickbay/bricks-js">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <section class="site-hero">
+    <img class="site-hero-mark" src="assets/logo.svg" alt="" width="60" height="60">
+    <p class="site-eyebrow">brickbay</p>
+    <h1>Dependency-free <span class="site-hero-hl">TypeScript behavior bricks</span></h1>
+    <p class="site-hero-lede">
+      18 standalone, typed ESM packages for storage, fetch, hash routing, validation, events, DOM helpers,
+      PWA, state, forms, focus, shortcuts, reconnecting WebSockets, theme, and accessible UI controllers.
+      No framework, no runtime dependency, and every browser global is injectable for tests.
+    </p>
+    <div class="site-cta">
+      <a class="site-cta-btn site-cta-btn-primary" href="docs/#/bricks/event-emitter">Browse bricks</a>
+      <a class="site-cta-btn" href="docs/#/getting-started">Getting started</a>
+      <a class="site-cta-btn" href="docs/#/concepts">Concepts</a>
+      <a class="site-cta-btn" href="https://github.com/brickbay/bricks-js">View source</a>
+    </div>
+    <div class="site-chips">
+      <span class="site-chip">18 bricks</span>
+      <span class="site-chip">zero runtime deps</span>
+      <span class="site-chip">injectable collaborators</span>
+      <span class="site-chip">capabilities manifests</span>
+      <span class="site-chip">123+ tests</span>
+      <span class="site-chip">typed ESM + .d.ts</span>
+    </div>
+  </section>
+
+  <section class="site-landing-section" aria-labelledby="install-title">
+    <h2 id="install-title">Quick install</h2>
+    <p class="site-landing-lede">Each brick is its own package (<code class="site-code-inline">@brickbay/bricks-js-&lt;name&gt;</code>). Install only the seams you use — there is no monolithic bundle.</p>
+    <div class="site-code site-code-dark">
+      <div class="site-code-head"><span class="site-code-lang">bash</span><button type="button" class="site-copy" data-copy>Copy</button></div>
+      <pre><code>npm install @brickbay/bricks-js-tabs \
+  @brickbay/bricks-js-accordion \
+  @brickbay/bricks-js-menu \
+  @brickbay/bricks-js-overlay \
+  @brickbay/bricks-js-announcer</code></pre>
+    </div>
+    <div class="site-code site-code-dark">
+      <div class="site-code-head"><span class="site-code-lang">ts</span><button type="button" class="site-copy" data-copy>Copy</button></div>
+      <pre><code>import { createTabs } from "@brickbay/bricks-js-tabs";
+import { createAccordion } from "@brickbay/bricks-js-accordion";
+import { createStorage } from "@brickbay/bricks-js-storage";
+import { createClient, HttpError } from "@brickbay/bricks-js-fetch";
+
+const tabs = createTabs({ items: ["account", "billing"], disabled: ["billing"] });
+tabs.select("account");
+tabs.handleKey("account", "ArrowRight"); // { focus: "account", select: "account" }</code></pre>
+    </div>
+    <p class="site-landing-lede" style="margin-top:4px;">Every brick page in the <a class="site-link" href="docs/">docs</a> has a live playground that dynamically imports the real compiled module, plus an API reference, capabilities table, failure modes, and copyable examples.</p>
+  </section>
+
+  <section class="site-landing-section" aria-labelledby="bricks-title">
+    <h2 id="bricks-title">The 18 bricks</h2>
+    <p class="site-landing-lede">Grouped by family in the docs sidebar; every page is playable in the browser.</p>
+    <ul class="site-brick-index">
+      <li><a href="docs/#/bricks/event-emitter"><strong>event-emitter</strong><span>Typed on/once/off/emit with snapshot-safe dispatch.</span></a></li>
+      <li><a href="docs/#/bricks/store"><strong>store</strong><span>Observable state: get/set/update/subscribe/select/reset.</span></a></li>
+      <li><a href="docs/#/bricks/validation"><strong>validation</strong><span>Rule factories and field/object validators with cross-field rules.</span></a></li>
+      <li><a href="docs/#/bricks/form-state"><strong>form-state</strong><span>Values, touched, errors, dirty, submit orchestration.</span></a></li>
+      <li><a href="docs/#/bricks/focus-trap"><strong>focus-trap</strong><span>Tab wrapping, Escape handling, focus restore.</span></a></li>
+      <li><a href="docs/#/bricks/shortcuts"><strong>shortcuts</strong><span>Scoped keyboard shortcuts with edit-safe skipping.</span></a></li>
+      <li><a href="docs/#/bricks/tabs"><strong>tabs</strong><span>Pure tabs selection and orientation-aware keyboard transitions.</span></a></li>
+      <li><a href="docs/#/bricks/accordion"><strong>accordion</strong><span>Single/multiple open panels, collapse locking, key helpers.</span></a></li>
+      <li><a href="docs/#/bricks/menu"><strong>menu</strong><span>Open/active menu state with arrows, Home/End, Enter/Space, Escape, Tab.</span></a></li>
+      <li><a href="docs/#/bricks/overlay"><strong>overlay</strong><span>Open-state tracking with Escape/backdrop close reasons.</span></a></li>
+      <li><a href="docs/#/bricks/announcer"><strong>announcer</strong><span>Polite/assertive live-region message state.</span></a></li>
+      <li><a href="docs/#/bricks/fetch"><strong>fetch</strong><span>JSON fetch client: baseUrl/query, timeouts, bounded retries, HttpError.</span></a></li>
+      <li><a href="docs/#/bricks/hash-router"><strong>hash-router</strong><span>Hash parsing, :param and * matching, router with injectable window.</span></a></li>
+      <li><a href="docs/#/bricks/pwa"><strong>pwa</strong><span>Service worker registration, install prompt capture, standalone detection.</span></a></li>
+      <li><a href="docs/#/bricks/websocket"><strong>websocket</strong><span>Reconnecting socket with backoff, jitter, bounded retries.</span></a></li>
+      <li><a href="docs/#/bricks/storage"><strong>storage</strong><span>Namespaced JSON Web Storage with injectable backend and memory fallback.</span></a></li>
+      <li><a href="docs/#/bricks/dom"><strong>dom</strong><span>qs/qsa, on, createElement, setText, toggleClass helpers.</span></a></li>
+      <li><a href="docs/#/bricks/theme"><strong>theme</strong><span>Light/dark/system theme with persistence and OS tracking.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="site-landing-section" aria-labelledby="why-title">
+    <h2 id="why-title">Why bricks-js</h2>
+    <div class="site-link-grid">
+      <div class="site-link-card">
+        <strong>One seam per brick</strong>
+        <span>18 narrow, dependency-free packages. Bricks never import each other or an app; compositions live in your code.</span>
+      </div>
+      <div class="site-link-card">
+        <strong>Injectable collaborators</strong>
+        <span>Storage backends, fetchImpl, window, navigator, document, matchMedia, timers, random, and socket factories can all be replaced — test in plain Node without jsdom.</span>
+      </div>
+      <div class="site-link-card">
+        <strong>Capabilities manifests</strong>
+        <span>Every <code class="site-code-inline">brick.json</code> records offline, network, durable, single-writer, needs-admin, kind, concurrency, port, spec, when-to-use, and failure modes.</span>
+      </div>
+      <div class="site-link-card">
+        <strong>Honest failure modes</strong>
+        <span>Throwing vs rejecting contracts are typed and documented per brick. Listener errors propagate after state changes, with remaining callbacks still run.</span>
+      </div>
+      <div class="site-link-card">
+        <strong>Typed ESM + .d.ts</strong>
+        <span>Strict TypeScript sources compile to ES2022 ESM with declarations. 123 tests cover the bricks and the brick contract.</span>
+      </div>
+      <div class="site-link-card">
+        <strong>Pure controllers, real DOM helpers</strong>
+        <span>Tabs, accordion, menu, overlay, and announcer are DOM-free state machines; focus-trap, shortcuts, dom, and theme touch the browser only through injectable inputs.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="site-landing-section" aria-labelledby="family-title">
+    <h2 id="family-title">How the Brickbay repos fit together</h2>
+    <p class="site-landing-lede">Use bricks-js with the UI and style layers, or on its own with your own markup.</p>
+    <div class="site-link-grid">
+      <a class="site-link-card" href="https://brickbay.github.io/bricks-css/">
+        <strong>bricks-css</strong>
+        <span>Tokens, the <code class="site-code-inline">.bb-base</code> reset, 4 skins, component CSS, and icons. The theme brick applies <code class="site-code-inline">data-bb-theme</code> for its light/dark tokens.</span>
+      </a>
+      <a class="site-link-card" href="https://brickbay.github.io/bricks-html/">
+        <strong>bricks-html</strong>
+        <span>Copy-in HTML-string UI bricks. Interactive bricks render <code class="site-code-inline">data-bb-*</code> hooks wired to these controllers.</span>
+      </a>
+      <a class="site-link-card" href="https://brickbay.github.io/bricks-react/">
+        <strong>bricks-react</strong>
+        <span>React mirror of the 36 UI bricks and hooks built over bricks-js controllers.</span>
+      </a>
+      <a class="site-link-card" href="https://github.com/brickbay/bricks-js">
+        <strong>GitHub · brickbay/bricks-js</strong>
+        <span>Source, tests, brick manifests, and the generated registry catalog.</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>brickbay · bricks-js · dependency-free TypeScript behavior bricks</span>
+    <nav class="site-footer-links" aria-label="Footer">
+      <a href="docs/#/getting-started">Getting started</a>
+      <a href="docs/#/concepts">Concepts</a>
+      <a href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+      <a href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+      <a href="https://github.com/brickbay/bricks-js">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    var toggle = document.getElementById("theme-toggle");
+    var SUN = '<svg class="site-icon site-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+    var MOON = '<svg class="site-icon site-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+
+    function store(key, value) {
+      try {
+        if (value === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch (error) {}
+    }
+    function effectiveTheme() {
+      var attr = root.getAttribute("data-bb-theme");
+      if (attr === "light" || attr === "dark") return attr;
+      return media && media.matches ? "dark" : "light";
+    }
+    function updateThemeButton() {
+      if (!toggle) return;
+      var dark = effectiveTheme() === "dark";
+      toggle.dataset.themeState = dark ? "dark" : "light";
+      toggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+      toggle.setAttribute("title", dark ? "Switch to light theme" : "Switch to dark theme");
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#111418" : "#faf9f7");
+    }
+
+    updateThemeButton();
+    if (media && media.addEventListener) media.addEventListener("change", updateThemeButton);
+    if (toggle) {
+      toggle.innerHTML = SUN + MOON;
+      toggle.addEventListener("click", function () {
+        var next = effectiveTheme() === "dark" ? "light" : "dark";
+        root.setAttribute("data-bb-theme", next);
+        store("bb-theme", next);
+        updateThemeButton();
+      });
+    }
+
+    document.addEventListener("click", function (event) {
+      var button = event.target && event.target.closest ? event.target.closest("[data-copy]") : null;
+      if (!button) return;
+      var scope = button.closest(".site-code") || document;
+      var source = scope.querySelector("pre code") || scope.querySelector("pre");
+      if (!source) return;
+      var text = source.textContent || "";
+      function done() {
+        var original = button.dataset.label || button.textContent;
+        button.dataset.label = original;
+        button.textContent = "Copied";
+        button.classList.add("is-copied");
+        window.setTimeout(function () {
+          button.textContent = original;
+          button.classList.remove("is-copied");
+        }, 1600);
+      }
+      function fallback() {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); } catch (error) {}
+        area.remove();
+        done();
+      }
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else {
+          fallback();
+        }
+      } catch (error) {
+        fallback();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · bricks-js</title>
+<meta name="description" content="bricks-js docs: live playgrounds, API reference, capabilities, failure modes, and examples for 18 dependency-free TypeScript behavior bricks.">
+<meta name="theme-color" content="#faf9f7">
+<link rel="icon" type="image/svg+xml" href="../assets/mark.svg">
+<script>
+  (function () {
+    try {
+      var theme = localStorage.getItem("bb-theme");
+      if (theme === "light" || theme === "dark") document.documentElement.setAttribute("data-bb-theme", theme);
+    } catch (error) {}
+  })();
+</script>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="site-body">
+<a class="site-skip" href="#main">Skip to content</a>
+<header class="site-topbar">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="../index.html" aria-label="bricks-js home">
+      <img class="site-brand-mark" src="../assets/mark.svg" alt="" width="26" height="26">
+      <span class="site-brand-name">bricks-js</span>
+    </a>
+    <span class="site-brand-divider" aria-hidden="true"></span>
+    <nav class="site-breadcrumb" id="breadcrumb" aria-label="Breadcrumb"></nav>
+    <button type="button" class="site-nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation">
+      <svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <div class="site-topbar-actions">
+      <button type="button" id="theme-toggle" class="site-icon-btn" aria-label="Switch theme" title="Switch theme">
+        <svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+      <a class="site-toplink" href="https://brickbay.github.io/bricks-css/">bricks-css</a>
+      <a class="site-toplink" href="https://brickbay.github.io/bricks-html/">bricks-html</a>
+      <a class="site-toplink" href="https://brickbay.github.io/bricks-react/">bricks-react</a>
+      <a class="site-toplink" href="https://github.com/brickbay/bricks-js/tree/main/packages">API</a>
+      <a class="site-toplink" href="https://github.com/brickbay/bricks-js">GitHub</a>
+    </div>
+  </div>
+</header>
+<div class="site-layout">
+  <aside class="site-sidebar" id="sidebar" aria-label="Sidebar">
+    <div class="site-search">
+      <svg class="site-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="search" id="component-search" class="site-search-input" placeholder="Search bricks…" aria-label="Search bricks" autocomplete="off" spellcheck="false">
+    </div>
+    <nav class="site-nav" id="sidebar-nav" aria-label="Documentation navigation"></nav>
+    <p class="site-sidebar-note">
+      18 bricks · zero runtime deps · typed ESM. Pairs with
+      <a href="https://brickbay.github.io/bricks-html/">bricks-html</a>,
+      <a href="https://brickbay.github.io/bricks-react/">bricks-react</a>, and
+      <a href="https://brickbay.github.io/bricks-css/">bricks-css</a>.
+    </p>
+  </aside>
+  <main class="site-main" id="main">
+    <div id="doc-content" class="site-doc">
+      <header class="site-doc-header">
+        <h1 class="site-doc-title">bricks-js docs</h1>
+        <p class="site-doc-lede">Loading the brick playgrounds… If this message stays visible, enable JavaScript or open the <a class="site-link" href="../index.html">landing page</a> and the <a class="site-link" href="https://github.com/brickbay/bricks-js">repository on GitHub</a>.</p>
+      </header>
+    </div>
+  </main>
+</div>
+<script type="module" src="../assets/app.js"></script>
+</body>
+</html>
