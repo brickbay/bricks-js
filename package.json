@@ -1,0 +1,16 @@
+{
+  "name": "bricks-js",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone TypeScript browser bricks: storage, fetch, hash router, validation, event emitter, DOM helpers, and PWA helpers.",
+  "scripts": {
+    "test": "node --test",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

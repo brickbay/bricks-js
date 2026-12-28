@@ -1,0 +1,25 @@
+{
+  "name": "storage",
+  "type": "brick",
+  "language": "ts",
+  "kind": "linked",
+  "port": null,
+  "concurrency": "safe",
+  "capabilities": {
+    "offline": true,
+    "network": false,
+    "durable": true,
+    "single-writer": false,
+    "needs-admin": false
+  },
+  "module": "@brickbay/bricks-js-storage",
+  "package": "@brickbay/bricks-js-storage",
+  "spec": "1.x",
+  "when_to_use": "Browser code that stores JSON values in namespaced Web Storage with safe fallbacks and memory fallback when storage is unavailable.",
+  "failure_modes": [
+    "invalid namespace, key, or storage backend throws TypeError",
+    "non-JSON-serializable values and undefined throw TypeError",
+    "missing Web Storage throws Error when fallbackToMemory is false",
+    "backend write errors propagate; unreadable or corrupt entries resolve to the fallback"
+  ]
+}

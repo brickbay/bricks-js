@@ -1,0 +1,16 @@
+{
+  "name": "@brickbay/bricks-js-storage",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Namespaced JSON Web Storage wrapper with injectable backend and memory fallback.",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "types": "./index.ts",
+  "files": [
+    "index.ts",
+    "README.md",
+    "brick.json"
+  ]
+}
